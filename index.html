@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <h4>PINTU JAGA</h1>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RTU SGPA | CGPA | Percentage Calculator</title>
+
+<link rel="stylesheet"href="RTU calculator.css">
+
+<!-- Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+    
+    
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+h4{text-align:center;}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f2f5f9;
+    color:#222;
+    transition:.4s;
+}
+
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:30px auto;
+}
+
+
+.header{
+    background:linear-gradient(135deg,#2563eb,#0f766e);
+    color:#fff;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.header h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:16px;
+    opacity:.9;
+}
+
+.topButtons{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+
+.card{
+    background:#fff;
+    margin-top:25px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+    color:#2563eb;
+    margin-bottom:20px;
+}
+
+
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#2563eb;
+    color:#fff;
+    padding:12px;
+}
+
+table td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+table tr:nth-child(even){
+    background:#f7f7f7;
+}
+
+
+.subject{
+    display:grid;
+    grid-template-columns:
+    2fr
+    1fr
+    1fr
+    auto;
+
+    gap:15px;
+    margin-bottom:15px;
+}
+
+.subject input,
+.subject select{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+}
+
+.subject input:focus,
+.subject select:focus{
+    border-color:#2563eb;
+}
+
+/* ==========================
+INPUTS
+========================== */
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    margin-bottom:15px;
+    outline:none;
+}
+
+input:focus,
+select:focus{
+    border-color:#2563eb;
+}
+
+/* ==========================
+BUTTONS
+========================== */
+
+button{
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    padding:12px 18px;
+    font-size:15px;
+    transition:.3s;
+    margin:5px;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+#themeBtn{
+    background:#111827;
+    color:#fff;
+}
+
+#resetAll{
+    background:#dc2626;
+    color:#fff;
+}
+
+#addSubject{
+    background:#16a34a;
+    color:#fff;
+}
+
+#removeSubject{
+    background:#dc2626;
+    color:;
+}
+
+#calculateSGPA,
+#calculateCGPA{
+    background:#2563eb;
+    color:#fff;
+}
+
+#addSemester{
+    background:#0891b2;
+    color:#fff;
+}
+#removesemester{background-color:#0891b2
+    color:#fff;
+}
+
+#printBtn{
+    background:#7c3aed;
+    color:#fff;
+}
+
+#pdfBtn{
+    background:#dc2626;
+    color:#fff;
+}
+
+/* ==========================
+RESULT
+========================== */
+
+.card h3{
+    margin:15px 0;
+    font-size:20px;
+}
+
+#sgpa,
+#cgpa,
+#percentage,
+#semesterPercentage{
+    color:#16a34a;
+    font-weight:700;
+}
+
+#division,
+#finalDivision{
+    color:#d97706;
+    font-weight:700;
+}
+
+/* ==========================
+PROGRESS BAR
+========================== */
+
+.progress{
+    width:100%;
+    height:28px;
+    background:#ddd;
+    border-radius:50px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.progressBar{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+    color:#fff;
+    text-align:center;
+    line-height:28px;
+    font-weight:bold;
+    transition:.5s;
+}
+
+/* ==========================
+RESULT BUTTONS
+========================== */
+
+.resultButtons{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:20px;
+}
+
+/* ==========================
+FOOTER
+========================== */
+
+footer{
+    text-align:center;
+    margin:40px 0;
+    color:#666;
+    font-weight:500;
+}
+
+/* ==========================
+DARK MODE
+========================== */
+
+body.dark{
+    background:#0f172a;
+    color:#fff;
+}
+
+body.dark .card{
+    background:#1e293b;
+    color:#fff;
+}
+
+body.dark table tr:nth-child(even){
+    background:#334155;
+}
+
+body.dark table td{
+    border-color:#475569;
+}
+
+body.dark input,
+body.dark select{
+    background:#334155;
+    color:#fff;
+    border:1px solid #475569;
+}
+
+body.dark .progress{
+    background:#475569;
+}
+
+body.dark footer{
+    color:#ddd;
+}
+
+/* ==========================
+ANIMATION
+========================== */
+
+.card{
+    animation:fade .5s ease;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* ==========================
+RESPONSIVE
+========================== */
+
+@media(max-width:900px){
+
+.subject{
+
+grid-template-columns:1fr;
+
+}
+
+.header h1{
+
+font-size:26px;
+
+}
+
+.topButtons{
+
+flex-direction:column;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+.resultButtons{
+
+flex-direction:column;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.container{
+
+width:98%;
+
+}
+
+.card{
+
+padding:18px;
+
+}
+
+.header{
+
+padding:20px;
+
+}
+
+.header h1{
+
+font-size:22px;
+
+}
+
+.card h2{
+
+font-size:20px;
+
+}
+
+.card h3{
+
+font-size:18px;
+
+}
+
+table{
+
+font-size:13px;
+
+}
+
+th,
+td{
+
+padding:8px;
+
+}
+
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+
+<header class="header">
+
+<h1>RTU SGPA • CGPA • Percentage Calculator</h1>
+
+<p>
+Rajasthan Technical University Grading System
+</p>
+
+<div class="topButtons">
+
+<button id="themeBtn">
+<i class="fa-solid fa-moon"></i>
+Dark Mode
+</button>
+
+<button id="resetAll">
+<i class="fa-solid fa-rotate"></i>
+Reset All
+</button>
+
+</div>
+
+</header>
+
+<section class="card">
+
+<h2>RTU Grade Table</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Grade</th>
+<th>Grade Point</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr><td>A++</td><td>10</td></tr>
+<tr><td>A+</td><td>9</td></tr>
+<tr><td>A</td><td>8.5</td></tr>
+<tr><td>B+</td><td>8</td></tr>
+<tr><td>B</td><td>7.5</td></tr>
+<tr><td>C+</td><td>7</td></tr>
+<tr><td>C</td><td>6.5</td></tr>
+<tr><td>D+</td><td>6</td></tr>
+<tr><td>D</td><td>5.5</td></tr>
+<tr><td>E+</td><td>5</td></tr>
+<tr><td>E</td><td>4</td></tr>
+<tr><td>F</td><td>0</td></tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+
+<section class="card">
+
+<h2>Subject Details</h2>
+
+<div id="subjects">
+
+<div class="subject">
+
+<input
+type="text"
+class="subjectName"
+placeholder="Subject Name">
+
+<input
+type="number"
+class="credit"
+placeholder="Credits"
+min="1">
+
+<select class="grade">
+
+<option value="10">A++</option>
+<option value="9">A+</option>
+<option value="8.5">A</option>
+<option value="8">B+</option>
+<option value="7.5">B</option>
+<option value="7">C+</option>
+<option value="6.5">C</option>
+<option value="6">D+</option>
+<option value="5.5">D</option>
+<option value="5">E+</option>
+<option value="4">E</option>
+<option value="0">F</option>
+
+</select>
+  
+<button class="removeSubject" type="button">
+    <i class="fa-solid fa-trash"></i>
+    Remove Subject
+</button>
+  
+</div>
+</div>
+
+<button id="addSubject" type="button">
+    <i class="fa-solid fa-plus"></i>
+    Add Subject
+</button>
+  
+<button id="calculateSGPA">
+
+Calculate SGPA
+
+</button>
+
+</section>
+
+
+<section class="card">
+
+<h2>Semester Result</h2>
+
+<h3>
+
+SGPA :
+
+<span id="sgpa">
+
+0.00
+
+</span>
+
+</h3>
+
+<div class="progress">
+
+<div
+id="progressBar"
+class="progressBar">
+
+0%
+
+</div>
+
+</div>
+
+<h3>
+
+Percentage :
+
+<span id="semesterPercentage">
+
+0%
+
+</span>
+
+</h3>
+
+<h3>
+
+Division :
+
+<span id="division">
+
+--
+
+</span>
+
+</h3>
+
+</section>
+  
+
+<section class="card">
+
+<h2>CGPA Calculator</h2>
+
+<input
+type="number"
+id="semesterCredit"
+placeholder="Semester Credits">
+
+<input
+type="number"
+id="semesterSGPA"
+placeholder="Semester SGPA"
+step="0.01">
+
+<button id="addSemester">
+
+Add Semester
+
+</button>
+  <button id="removesemester">Remove Semester</button>
+<table>
+
+<thead>
+
+<tr>
+
+<th>Semester</th>
+<th>Credits</th>
+<th>SGPA</th>
+
+</tr>
+
+</thead>
+
+<tbody id="semesterTable">
+
+</tbody>
+
+</table>
+
+<button id="calculateCGPA">
+
+Calculate CGPA
+
+</button>
+
+</section>
+
+
+<section
+class="card"
+id="resultSection">
+
+<h2>Final Result</h2>
+
+<h3>
+
+CGPA :
+
+<span id="cgpa">
+
+0.00
+
+</span>
+
+</h3>
+
+<h3>
+
+Percentage :
+
+<span id="percentage">
+
+0%
+
+</span>
+
+</h3>
+
+<h3>
+
+Division :
+
+<span id="finalDivision">
+
+--
+
+</span>
+
+</h3>
+
+<div class="resultButtons">
+
+<button id="printBtn">
+
+<i class="fa-solid fa-print"></i>
+
+Print
+
+</button>
+
+<button id="pdfBtn">
+
+<i class="fa-solid fa-file-pdf"></i>
+
+Download PDF
+
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+Designed for RTU Students PINTU JAGA
+
+</footer>
+
+</div>
+    
+    <script>
+
+ // RTU Calculator JavaScript
+
+let semesterData = [];
+
+// Grade Point to Percentage
+function sgpaToPercentage(sgpa) {
+    return ((sgpa - 0.75) * 10).toFixed(2);
+}
+
+// Division
+function getDivision(percent) {
+    percent = Number(percent);
+
+    if (percent >= 75) return "Distinction";
+    if (percent >= 60) return "First Division";
+    if (percent >= 50) return "Second Division";
+    if (percent >= 40) return "Pass";
+    return "Fail";
+}
+
+// -------------------------
+// Add Subject
+// -------------------------
+document.getElementById("addSubject").addEventListener("click", function () {
+
+    const div = document.createElement("div");
+    div.className = "subject";
+
+    div.innerHTML = `
+
+<input type="text" class="subjectName" placeholder="Subject Name">
+
+<input type="number" class="credit" placeholder="Credits" min="1">
+
+<select class="grade">
+<option value="10">A++</option>
+<option value="9">A+</option>
+<option value="8.5">A</option>
+<option value="8">B+</option>
+<option value="7.5">B</option>
+<option value="7">C+</option>
+<option value="6.5">C</option>
+<option value="6">D+</option>
+<option value="5.5">D</option>
+<option value="5">E+</option>
+<option value="4">E</option>
+<option value="0">F</option>
+</select>
+
+<button class="removeSubject" type="button">
+<i class="fa-solid fa-trash"></i>
+Remove Subject
+</button>
+
+`;
+
+    document.getElementById("subjects").appendChild(div);
+
+});
+
+// -------------------------
+// Remove Subject
+// -------------------------
+document.addEventListener("click", function (e) {
+
+    if (e.target.closest(".removeSubject")) {
+
+        const all = document.querySelectorAll(".subject");
+
+        if (all.length > 1) {
+
+            e.target.closest(".subject").remove();
+
+        } else {
+
+            alert("At least one subject is required.");
+
+        }
+    }
+
+});
+
+// -------------------------
+// Calculate SGPA
+// -------------------------
+document.getElementById("calculateSGPA").addEventListener("click", function () {
+
+    let totalCredits = 0;
+    let totalPoints = 0;
+
+    document.querySelectorAll(".subject").forEach(function (subject) {
+
+        const credit = Number(subject.querySelector(".credit").value);
+
+        const grade = Number(subject.querySelector(".grade").value);
+
+        if (credit > 0) {
+
+            totalCredits += credit;
+
+            totalPoints += credit * grade;
+
+        }
+
+    });
+
+    if (totalCredits === 0) {
+
+        alert("Enter Credits");
+
+        return;
+
+    }
+
+    let sgpa = totalPoints / totalCredits;
+
+    let percentage = sgpaToPercentage(sgpa);
+
+    document.getElementById("sgpa").textContent = sgpa.toFixed(2);
+
+    document.getElementById("semesterPercentage").textContent =
+        percentage + "%";
+
+    document.getElementById("division").textContent =
+        getDivision(percentage);
+
+    let bar = document.getElementById("progressBar");
+
+    let width = Math.min((sgpa / 10) * 100, 100);
+
+    bar.style.width = width + "%";
+
+    bar.innerHTML = width.toFixed(0) + "%";
+
+});
+
+// -------------------------
+// Add Semester
+// -------------------------
+document.getElementById("addSemester").addEventListener("click", function () {
+
+    const credits = Number(document.getElementById("semesterCredit").value);
+
+    const sgpa = Number(document.getElementById("semesterSGPA").value);
+
+    if (credits <= 0 || sgpa <= 0) {
+
+        alert("Enter valid data");
+
+        return;
+
+    }
+
+    semesterData.push({
+        credits,
+        sgpa
+    });
+
+    updateSemesterTable();
+
+    document.getElementById("semesterCredit").value = "";
+
+    document.getElementById("semesterSGPA").value = "";
+
+});
+
+// -------------------------
+// Remove Last Semester
+// -------------------------
+document.getElementById("removesemester").addEventListener("click", function () {
+
+    if (semesterData.length > 0) {
+
+        semesterData.pop();
+
+        updateSemesterTable();
+
+    }
+
+});
+
+// -------------------------
+// Update Semester Table
+// -------------------------
+function updateSemesterTable() {
+
+    let table = document.getElementById("semesterTable");
+
+    table.innerHTML = "";
+
+    semesterData.forEach(function (sem, index) {
+
+        table.innerHTML += `
+<tr>
+<td>${index + 1}</td>
+<td>${sem.credits}</td>
+<td>${sem.sgpa}</td>
+</tr>
+`;
+
+    });
+
+}
+
+// -------------------------
+// Calculate CGPA
+// -------------------------
+document.getElementById("calculateCGPA").addEventListener("click", function () {
+
+    let totalCredits = 0;
+
+    let total = 0;
+
+    semesterData.forEach(function (sem) {
+
+        totalCredits += sem.credits;
+
+        total += sem.credits * sem.sgpa;
+
+    });
+
+    if (totalCredits === 0) {
+
+        alert("Add Semester");
+
+        return;
+
+    }
+
+    let cgpa = total / totalCredits;
+
+    let percentage = sgpaToPercentage(cgpa);
+
+    document.getElementById("cgpa").textContent =
+        cgpa.toFixed(2);
+
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    document.getElementById("finalDivision").textContent =
+        getDivision(percentage);
+
+});
+
+// -------------------------
+// Reset All
+// -------------------------
+document.getElementById("resetAll").addEventListener("click", function () {
+
+    location.reload();
+
+});
+
+// -------------------------
+// Dark Mode
+// -------------------------
+document.getElementById("themeBtn").addEventListener("click", function () {
+
+    document.body.classList.toggle("dark");
+
+});
+
+// -------------------------
+// Print
+// -------------------------
+document.getElementById("printBtn").addEventListener("click", function () {
+
+    window.print();
+
+});
+
+// -------------------------
+// Download PDF
+// -------------------------
+document.getElementById("pdfBtn").addEventListener("click", function () {
+
+    const result = document.getElementById("resultSection");
+
+    html2canvas(result).then(canvas => {
+
+        const img = canvas.toDataURL("image/png");
+
+        const pdf = new jspdf.jsPDF();
+
+        pdf.addImage(img, "PNG", 10, 10, 190, 0);
+
+        pdf.save("RTU_Result.pdf");
+
+    });
+
+});  
+    
+</script>
+
+</body>
+
+</html>
